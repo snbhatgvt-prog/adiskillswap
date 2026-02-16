@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SkillSwap | Exchange Skills</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .hero {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .logo-icon {
+      font-size: 40px;
+      background: white;
+      color: #6a11cb;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo h1 {
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    .tagline {
+      font-size: 18px;
+      margin-bottom: 30px;
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+
+    .features {
+      margin-top: 30px;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .feature i {
+      color: #ffd166;
+      font-size: 20px;
+      background: rgba(255, 209, 102, 0.2);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-forms {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .form-box {
+      background: white;
+      border-radius: 20px;
+      padding: 35px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .form-box:hover {
+      transform: translateY(-5px);
+    }
+
+    .form-box h2 {
+      color: #333;
+      margin-bottom: 25px;
+      font-size: 24px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .form-box h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      border-radius: 3px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .input-group i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #666;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 15px 15px 15px 45px;
+      border: 2px solid #e1e1e1;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: #6a11cb;
+      box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn:hover {
+      background: linear-gradient(to right, #5a0db5, #1c67e8);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 15px rgba(106, 17, 203, 0.3);
+    }
+
+    .error-message {
+      background: #ffeaea;
+      color: #d32f2f;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 15px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .success-message {
+      background: #e8f5e9;
+      color: #2e7d32;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 15px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-text {
+      text-align: center;
+      color: #666;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .skill-option {
+      margin: 5px 0;
+    }
+
+    .skill-option label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border: 2px solid #e1e1e1;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: white;
+    }
+
+    .skill-option label:hover {
+      border-color: #6a11cb;
+      background: #f8f6ff;
+    }
+
+    .skill-option label.selected {
+      border-color: #4CAF50;
+      background: #e8f5e9;
+    }
+
+    .skill-option input[type="checkbox"] {
+      display: none;
+    }
+
+    .skill-option .check-icon {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .skill-option label.selected .check-icon {
+      color: #4CAF50;
+    }
+
+    .selected-skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 10px;
+      background: #f9f9f9;
+      border-radius: 10px;
+      min-height: 50px;
+    }
+
+    .skill-tag {
+      background: #4CAF50;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .skill-tag i {
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .language-selector {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      gap: 10px;
+    }
+    
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s;
+      backdrop-filter: blur(10px);
+    }
+    
+    .lang-btn.active {
+      background: rgba(255, 255, 255, 0.3);
+      font-weight: bold;
+    }
+    
+    .lang-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .photo-upload-container {
+      margin: 15px 0;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      border: 2px dashed #ddd;
+    }
+    
+    .photo-preview {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      display: none;
+      border: 2px solid #6a11cb;
+    }
+    
+    .file-input-wrapper {
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+      width: 100%;
+    }
+    
+    .file-input-wrapper input[type=file] {
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+    
+    .file-input-label {
+      display: block;
+      padding: 15px;
+      background: white;
+      border: 2px solid #6a11cb;
+      border-radius: 10px;
+      text-align: center;
+      color: #6a11cb;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .file-input-label:hover {
+      background: #6a11cb;
+      color: white;
+    }
+
+    .photo-modal {
+      display: none;
+      position: fixed;
+      z-index: 10000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      overflow: auto;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    .modal-content {
+      margin: auto;
+      display: block;
+      max-width: 90%;
+      max-height: 90%;
+      position: relative;
+      top: 50%;
+      transform: translateY(-50%);
+      border-radius: 10px;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    }
+    
+    .close-modal {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      color: #f1f1f1;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 10001;
+    }
+    
+    .close-modal:hover {
+      color: #bbb;
+    }
+    
+    .modal-caption {
+      margin: auto;
+      display: block;
+      width: 80%;
+      max-width: 700px;
+      text-align: center;
+      color: #ccc;
+      padding: 10px 0;
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 20px;
+      margin: 0 auto;
+    }
+    
+    .clickable-photo {
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    
+    .clickable-photo:hover {
+      transform: scale(1.1);
+      opacity: 0.9;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+      }
+      
+      .hero {
+        text-align: center;
+      }
+      
+      .logo {
+        justify-content: center;
+      }
+      
+      .language-selector {
+        position: relative;
+        top: auto;
+        right: auto;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Photo Modal for Enlarged View -->
+  <div id="photoModal" class="photo-modal" onclick="closeModal()">
+    <span class="close-modal" onclick="closeModal()">&times;</span>
+    <img class="modal-content" id="enlargedPhoto">
+    <div class="modal-caption" id="photoCaption"></div>
+  </div>
+
+  <div class="language-selector">
+    <button class="lang-btn active" onclick="changeLanguage('en')">English</button>
+    <button class="lang-btn" onclick="changeLanguage('kn')">ಕನ್ನಡ</button>
+  </div>
+  
+  <div class="container">
+    <div class="hero">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-exchange-alt"></i>
+        </div>
+        <h1 id="appName">SkillSwap</h1>
+      </div>
+      
+      <p class="tagline" id="tagline">Connect with your community. Exchange skills. Build together. No money needed - just your time and talents!</p>
+      
+      <div class="features">
+        <div class="feature">
+          <i class="fas fa-gift"></i>
+          <div>
+            <h3 id="feature1Title">3 FREE Credits</h3>
+            <p id="feature1Desc">New users get 3 credits to start</p>
+          </div>
+        </div>
+        
+        <div class="feature">
+          <i class="fas fa-tools"></i>
+          <div>
+            <h3 id="feature2Title">Skill-Based Matching</h3>
+            <p id="feature2Desc">Select 5 skills you're good at</p>
+          </div>
+        </div>
+        
+        <div class="feature">
+          <i class="fas fa-users"></i>
+          <div>
+            <h3 id="feature3Title">View All Members</h3>
+            <p id="feature3Desc">See profiles of all registered users</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="auth-forms">
+      <div class="form-box">
+        <h2 id="createAccountTitle">Create Account</h2>
+        <div id="registerError" class="error-message" style="display: none;"></div>
+        <div id="registerSuccess" class="success-message" style="display: none;"></div>
+        
+        <div class="input-group">
+          <i class="fas fa-user"></i>
+          <input id="rname" type="text" placeholder="Username" required>
+        </div>
+        
+        <div class="input-group">
+          <i class="fas fa-envelope"></i>
+          <input id="remail" type="email" placeholder="Email" required>
+        </div>
+        
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input id="rpass" type="password" placeholder="Password" required>
+        </div>
+        
+        <div class="input-group">
+          <i class="fas fa-map-marker-alt"></i>
+          <input id="raddr" type="text" placeholder="Your Address (e.g., City, Street)" required>
+        </div>
+        
+        <!-- Photo Upload -->
+        <div class="photo-upload-container">
+          <label style="display: block; margin-bottom: 10px; color: #666; font-size: 14px;">
+            <i class="fas fa-camera" style="color: #6a11cb; margin-right: 5px;"></i>
+            <span id="uploadPhotoText">Upload House Photo (Optional - helps others find you)</span>
+          </label>
+          <img id="photoPreview" class="photo-preview" alt="Photo Preview">
+          <div class="file-input-wrapper">
+            <input type="file" id="photoInput" accept="image/*" onchange="previewPhoto(event)">
+            <label for="photoInput" class="file-input-label">
+              <i class="fas fa-upload"></i> <span id="chooseFileText">Choose File</span>
+            </label>
+          </div>
+          <div id="fileName" style="text-align: center; margin-top: 10px; color: #666; font-size: 14px;">
+            <span id="noFileText">No file chosen</span>
+          </div>
+        </div>
+        
+        <div class="input-group">
+          <i class="fas fa-tools"></i>
+          <div style="width: 100%;">
+            <label style="display: block; margin-bottom: 10px; color: #666; font-size: 14px;">
+              <i class="fas fa-star" style="color: #ffd166; margin-right: 5px;"></i>
+              <span id="selectSkillsText">Select 5 skills you're good at:</span>
+            </label>
+            <div id="skillsContainer" style="max-height: 200px; overflow-y: auto; padding: 10px; background: #f9f9f9; border-radius: 8px;">
+              <!-- Skills loaded by JavaScript -->
+            </div>
+            <div id="selectedSkills" class="selected-skills-container">
+              <small style="color: #666; align-self: center; width: 100%; text-align: center;" id="noSkillsText">No skills selected yet</small>
+            </div>
+          </div>
+        </div>
+        
+        <button class="btn" onclick="register()">
+          <i class="fas fa-user-plus"></i> <span id="createAccountBtn">Create Account</span>
+        </button>
+        
+        <p class="info-text" id="freeCreditsText">🎁 Get 3 FREE credits on registration! Create 3 requests immediately.</p>
+      </div>
+      
+      <div class="form-box">
+        <h2 id="welcomeBackTitle">Welcome Back</h2>
+        <div id="loginError" class="error-message" style="display: none;"></div>
+        
+        <div class="input-group">
+          <i class="fas fa-envelope"></i>
+          <input id="lemail" type="email" placeholder="Email" required>
+        </div>
+        
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input id="lpass" type="password" placeholder="Password" required>
+        </div>
+        
+        <button class="btn" onclick="login()">
+          <i class="fas fa-sign-in-alt"></i> <span id="signInBtn">Sign In</span>
+        </button>
+        
+        <p class="info-text" id="exchangeText">Exchange skills, build community!</p>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    let selectedSkills = [];
+    let allSkills = [];
+    let allSkillsEnglish = [];
+    let allSkillsKannada = [];
+    let currentLanguage = 'en';
+    
+    const translations = {
+      en: {
+        appName: 'SkillSwap',
+        tagline: 'Connect with your community. Exchange skills. Build together. No money needed - just your time and talents!',
+        feature1Title: '3 FREE Credits',
+        feature1Desc: 'New users get 3 credits to start',
+        feature2Title: 'Skill-Based Matching',
+        feature2Desc: 'Select 5 skills you\'re good at',
+        feature3Title: 'View All Members',
+        feature3Desc: 'See profiles of all registered users',
+        createAccountTitle: 'Create Account',
+        uploadPhotoText: 'Upload House Photo (Optional - helps others find you)',
+        chooseFileText: 'Choose File',
+        noFileText: 'No file chosen',
+        selectSkillsText: 'Select 5 skills you\'re good at:',
+        noSkillsText: 'No skills selected yet',
+        createAccountBtn: 'Create Account',
+        freeCreditsText: '🎁 Get 3 FREE credits on registration! Create 3 requests immediately.',
+        welcomeBackTitle: 'Welcome Back',
+        signInBtn: 'Sign In',
+        exchangeText: 'Exchange skills, build community!',
+        usernamePlaceholder: 'Username',
+        emailPlaceholder: 'Email',
+        passwordPlaceholder: 'Password',
+        addressPlaceholder: 'Your Address (e.g., City, Street)',
+        selected: 'Selected',
+        maxSkillsAlert: 'You can only select 5 skills maximum',
+        fillAllFields: 'Please fill in all fields',
+        passwordLength: 'Password should be at least 4 characters',
+        selectFiveSkills: 'Please select exactly 5 skills',
+        welcome: 'Welcome',
+        gotCredits: 'You got 3 credits! Redirecting...',
+        registrationFailed: 'Registration failed. Please try again.',
+        networkError: '⚠️ Network error. Please check your connection and try again.',
+        enterEmailPass: 'Please enter email and password',
+        invalidCredentials: 'Invalid email or password'
+      },
+      kn: {
+        appName: 'ಸ್ಕಿಲ್‌ಸ್ವಾಪ್',
+        tagline: 'ನಿಮ್ಮ ಸಮುದಾಯದೊಂದಿಗೆ ಸಂಪರ್ಕಿಸಿ. ಕೌಶಲ್ಯಗಳನ್ನು ವಿನಿಮಯ ಮಾಡಿಕೊಳ್ಳಿ. ಒಟ್ಟಿಗೆ ನಿರ್ಮಿಸಿ. ಹಣ ಬೇಕಾಗಿಲ್ಲ - ಕೇವಲ ನಿಮ್ಮ ಸಮಯ ಮತ್ತು ಪ್ರತಿಭೆ!',
+        feature1Title: '3 ಉಚಿತ ಕ್ರೆಡಿಟ್‌ಗಳು',
+        feature1Desc: 'ಹೊಸ ಬಳಕೆದಾರರು ಪ್ರಾರಂಭಿಸಲು 3 ಕ್ರೆಡಿಟ್‌ಗಳನ್ನು ಪಡೆಯುತ್ತಾರೆ',
+        feature2Title: 'ಕೌಶಲ್ಯ-ಆಧಾರಿತ ಹೊಂದಾಣಿಕೆ',
+        feature2Desc: 'ನಿಮಗೆ ಬರುವ 5 ಕೌಶಲ್ಯಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ',
+        feature3Title: 'ಎಲ್ಲಾ ಸದಸ್ಯರನ್ನು ನೋಡಿ',
+        feature3Desc: 'ನೋಂದಾಯಿತ ಎಲ್ಲಾ ಬಳಕೆದಾರರ ಪ್ರೊಫೈಲ್‌ಗಳನ್ನು ನೋಡಿ',
+        createAccountTitle: 'ಖಾತೆಯನ್ನು ರಚಿಸಿ',
+        uploadPhotoText: 'ಮನೆಯ ಫೋಟೋ ಅಪ್ಲೋಡ್ ಮಾಡಿ (ಐಚ್ಛಿಕ - ಇತರರಿಗೆ ನಿಮ್ಮನ್ನು ಹುಡುಕಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ)',
+        chooseFileText: 'ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ',
+        noFileText: 'ಯಾವುದೇ ಫೈಲ್ ಆಯ್ಕೆಯಾಗಿಲ್ಲ',
+        selectSkillsText: 'ನಿಮಗೆ ಬರುವ 5 ಕೌಶಲ್ಯಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ:',
+        noSkillsText: 'ಯಾವುದೇ ಕೌಶಲ್ಯಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿಲ್ಲ',
+        createAccountBtn: 'ಖಾತೆಯನ್ನು ರಚಿಸಿ',
+        freeCreditsText: '🎁 ನೋಂದಣಿಯಲ್ಲಿ 3 ಉಚಿತ ಕ್ರೆಡಿಟ್‌ಗಳನ್ನು ಪಡೆಯಿರಿ! ತಕ್ಷಣ 3 ವಿನಂತಿಗಳನ್ನು ರಚಿಸಿ.',
+        welcomeBackTitle: 'ಮತ್ತೆ ಸ್ವಾಗತ',
+        signInBtn: 'ಲಾಗಿನ್ ಮಾಡಿ',
+        exchangeText: 'ಕೌಶಲ್ಯಗಳನ್ನು ವಿನಿಮಯ ಮಾಡಿಕೊಳ್ಳಿ, ಸಮುದಾಯವನ್ನು ನಿರ್ಮಿಸಿ!',
+        usernamePlaceholder: 'ಬಳಕೆದಾರ ಹೆಸರು',
+        emailPlaceholder: 'ಇಮೇಲ್',
+        passwordPlaceholder: 'ಪಾಸ್‌ವರ್ಡ್',
+        addressPlaceholder: 'ನಿಮ್ಮ ವಿಳಾಸ (ಉದಾ: ನಗರ, ಬೀದಿ)',
+        selected: 'ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ',
+        maxSkillsAlert: 'ನೀವು ಗರಿಷ್ಠ 5 ಕೌಶಲ್ಯಗಳನ್ನು ಮಾತ್ರ ಆಯ್ಕೆ ಮಾಡಬಹುದು',
+        fillAllFields: 'ದಯವಿಟ್ಟು ಎಲ್ಲಾ ಫೀಲ್ಡ್‌ಗಳನ್ನು ಪೂರೈಸಿ',
+        passwordLength: 'ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 4 ಅಕ್ಷರಗಳಾಗಿರಬೇಕು',
+        selectFiveSkills: 'ದಯವಿಟ್ಟು ನಿಖರವಾಗಿ 5 ಕೌಶಲ್ಯಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ',
+        welcome: 'ಸ್ವಾಗತ',
+        gotCredits: 'ನಿಮಗೆ 3 ಕ್ರೆಡಿಟ್‌ಗಳು ದೊರೆತಿವೆ! ಮರುನಿರ್ದೇಶಿಸಲಾಗುತ್ತಿದೆ...',
+        registrationFailed: 'ನೋಂದಣಿ ವಿಫಲವಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+        networkError: '⚠️ ನೆಟ್‌ವರ್ಕ್ ದೋಷ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+        enterEmailPass: 'ದಯವಿಟ್ಟು ಇಮೇಲ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ',
+        invalidCredentials: 'ಅಮಾನ್ಯ ಇಮೇಲ್ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್'
+      }
+    };
+    
+    // Photo Modal Functions
+    function enlargePhoto(photoUrl, caption = '') {
+      const modal = document.getElementById('photoModal');
+      const enlargedPhoto = document.getElementById('enlargedPhoto');
+      const captionEl = document.getElementById('photoCaption');
+      
+      if (photoUrl && photoUrl !== '' && photoUrl !== 'null' && !photoUrl.includes('svg')) {
+        enlargedPhoto.src = photoUrl;
+        captionEl.textContent = caption;
+        modal.style.display = 'block';
+      }
+    }
+    
+    function closeModal() {
+      document.getElementById('photoModal').style.display = 'none';
+    }
+    
+    window.onclick = function(event) {
+      const modal = document.getElementById('photoModal');
+      if (event.target == modal) {
+        modal.style.display = 'none';
+      }
+    };
+    
+    function changeLanguage(lang) {
+      currentLanguage = lang;
+      updateLanguageUI();
+      updatePageText();
+      loadSkills();
+    }
+    
+    function updateLanguageUI() {
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      const btn = document.querySelector(`.lang-btn[onclick="changeLanguage('${currentLanguage}')"]`);
+      if (btn) btn.classList.add('active');
+    }
+    
+    function updatePageText() {
+      const trans = translations[currentLanguage];
+      
+      document.getElementById('appName').textContent = trans.appName;
+      document.getElementById('tagline').textContent = trans.tagline;
+      document.getElementById('feature1Title').textContent = trans.feature1Title;
+      document.getElementById('feature1Desc').textContent = trans.feature1Desc;
+      document.getElementById('feature2Title').textContent = trans.feature2Title;
+      document.getElementById('feature2Desc').textContent = trans.feature2Desc;
+      document.getElementById('feature3Title').textContent = trans.feature3Title;
+      document.getElementById('feature3Desc').textContent = trans.feature3Desc;
+      document.getElementById('createAccountTitle').textContent = trans.createAccountTitle;
+      document.getElementById('uploadPhotoText').textContent = trans.uploadPhotoText;
+      document.getElementById('chooseFileText').textContent = trans.chooseFileText;
+      document.getElementById('noFileText').textContent = trans.noFileText;
+      document.getElementById('selectSkillsText').textContent = trans.selectSkillsText;
+      document.getElementById('noSkillsText').textContent = trans.noSkillsText;
+      document.getElementById('createAccountBtn').textContent = trans.createAccountBtn;
+      document.getElementById('freeCreditsText').textContent = trans.freeCreditsText;
+      document.getElementById('welcomeBackTitle').textContent = trans.welcomeBackTitle;
+      document.getElementById('signInBtn').textContent = trans.signInBtn;
+      document.getElementById('exchangeText').textContent = trans.exchangeText;
+      
+      document.getElementById('rname').placeholder = trans.usernamePlaceholder;
+      document.getElementById('remail').placeholder = trans.emailPlaceholder;
+      document.getElementById('rpass').placeholder = trans.passwordPlaceholder;
+      document.getElementById('raddr').placeholder = trans.addressPlaceholder;
+      document.getElementById('lemail').placeholder = trans.emailPlaceholder;
+      document.getElementById('lpass').placeholder = trans.passwordPlaceholder;
+      
+      updateSelectedSkillsDisplay();
+    }
+    
+    function showError(elementId, message) {
+      const element = document.getElementById(elementId);
+      element.textContent = message;
+      element.style.display = 'flex';
+      if (elementId === 'registerError') {
+        document.getElementById('registerSuccess').style.display = 'none';
+      }
+    }
+    
+    function showSuccess(elementId, message) {
+      const element = document.getElementById(elementId);
+      element.textContent = message;
+      element.style.display = 'flex';
+      if (elementId === 'registerSuccess') {
+        document.getElementById('registerError').style.display = 'none';
+      }
+    }
+    
+    function hideMessage(elementId) {
+      document.getElementById(elementId).style.display = 'none';
+    }
+    
+    function previewPhoto(event) {
+      const file = event.target.files[0];
+      const preview = document.getElementById('photoPreview');
+      const fileName = document.getElementById('fileName');
+      
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          preview.src = e.target.result;
+          preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+        fileName.textContent = file.name;
+      } else {
+        preview.style.display = 'none';
+        fileName.textContent = translations[currentLanguage].noFileText;
+      }
+    }
+
+    async function loadSkills() {
+      try {
+        const res = await fetch("/api/skills");
+        const data = await res.json();
+        
+        allSkillsEnglish = data.skills_en;
+        allSkillsKannada = data.skills_kn;
+        
+        if (currentLanguage === 'en') {
+          allSkills = data.skills_en;
+        } else {
+          allSkills = data.skills_kn;
+        }
+        
+        const container = document.getElementById('skillsContainer');
+        container.innerHTML = '';
+        
+        allSkills.forEach((skill, index) => {
+          const englishSkill = allSkillsEnglish[index];
+          
+          const skillDiv = document.createElement('div');
+          skillDiv.className = 'skill-option';
+          skillDiv.innerHTML = `
+            <label class="${selectedSkills.includes(englishSkill) ? 'selected' : ''}" onclick="toggleSkill('${englishSkill}', '${skill}')">
+              <span style="flex: 1;">${skill}</span>
+              <i class="fas fa-${selectedSkills.includes(englishSkill) ? 'check-circle' : 'plus-circle'} check-icon"></i>
+            </label>
+          `;
+          container.appendChild(skillDiv);
+        });
+        updateSelectedSkillsDisplay();
+      } catch (error) {
+        console.error("Error loading skills:", error);
+      }
+    }
+
+    function toggleSkill(englishSkill, displaySkill) {
+      if (selectedSkills.includes(englishSkill)) {
+        selectedSkills = selectedSkills.filter(s => s !== englishSkill);
+      } else {
+        if (selectedSkills.length >= 5) {
+          alert(translations[currentLanguage].maxSkillsAlert);
+          return;
+        }
+        selectedSkills.push(englishSkill);
+      }
+      loadSkills();
+    }
+
+    function removeSkill(englishSkill) {
+      selectedSkills = selectedSkills.filter(s => s !== englishSkill);
+      loadSkills();
+    }
+
+    function updateSelectedSkillsDisplay() {
+      const container = document.getElementById('selectedSkills');
+      const trans = translations[currentLanguage];
+      
+      if (selectedSkills.length === 0) {
+        container.innerHTML = `<small style="color: #666; align-self: center; width: 100%; text-align: center;" id="noSkillsText">${trans.noSkillsText}</small>`;
+      } else {
+        const displaySkills = selectedSkills.map(engSkill => {
+          const index = allSkillsEnglish.indexOf(engSkill);
+          return index !== -1 ? (currentLanguage === 'en' ? allSkillsEnglish[index] : allSkillsKannada[index]) : engSkill;
+        });
+        
+        container.innerHTML = displaySkills.map((skill, idx) => `
+          <div class="skill-tag">
+            ${skill}
+            <i class="fas fa-times" onclick="removeSkill('${selectedSkills[idx]}')"></i>
+          </div>
+        `).join('');
+        container.innerHTML += `<small style="color: #2e7d32; width: 100%; text-align: center; margin-top: 5px;">${trans.selected}: ${selectedSkills.length}/5</small>`;
+      }
+    }
+
+    async function register() {
+      const username = document.getElementById('rname').value;
+      const email = document.getElementById('remail').value;
+      const password = document.getElementById('rpass').value;
+      const address = document.getElementById('raddr').value;
+      const photoInput = document.getElementById('photoInput');
+      
+      hideMessage('registerError');
+      hideMessage('registerSuccess');
+      
+      const trans = translations[currentLanguage];
+      
+      if (!username || !email || !password || !address) {
+        showError('registerError', trans.fillAllFields);
+        return;
+      }
+      
+      if (password.length < 4) {
+        showError('registerError', trans.passwordLength);
+        return;
+      }
+      
+      if (selectedSkills.length !== 5) {
+        showError('registerError', trans.selectFiveSkills);
+        return;
+      }
+      
+      let photoData = null;
+      if (photoInput.files[0]) {
+        const file = photoInput.files[0];
+        photoData = await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = (e) => resolve(e.target.result);
+          reader.readAsDataURL(file);
+        });
+      }
+      
+      try {
+        const res = await fetch("/api/register", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          credentials: "include",
+          body: JSON.stringify({ 
+            username, 
+            email, 
+            password, 
+            address,
+            skills: selectedSkills,
+            photo: photoData,
+            language: currentLanguage
+          })
+        });
+        
+        const data = await res.json();
+        
+        if (res.ok) {
+          showSuccess('registerSuccess', `${trans.welcome} ${data.user.username}! ${trans.gotCredits}`);
+          
+          document.getElementById('rname').value = '';
+          document.getElementById('remail').value = '';
+          document.getElementById('rpass').value = '';
+          document.getElementById('raddr').value = '';
+          document.getElementById('photoInput').value = '';
+          document.getElementById('photoPreview').style.display = 'none';
+          document.getElementById('fileName').textContent = trans.noFileText;
+          selectedSkills = [];
+          loadSkills();
+          
+          setTimeout(() => {
+            window.location.href = "/dashboard";
+          }, 1500);
+        } else {
+          showError('registerError', data.error || trans.registrationFailed);
+        }
+      } catch (error) {
+        showError('registerError', trans.networkError);
+      }
+    }
+    
+    async function login() {
+      const email = document.getElementById('lemail').value;
+      const password = document.getElementById('lpass').value;
+      
+      hideMessage('loginError');
+      
+      const trans = translations[currentLanguage];
+      
+      if (!email || !password) {
+        showError('loginError', trans.enterEmailPass);
+        return;
+      }
+      
+      try {
+        const res = await fetch("/api/login", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          credentials: "include",
+          body: JSON.stringify({ email, password })
+        });
+        
+        const data = await res.json();
+        
+        if (res.ok) {
+          document.getElementById('lemail').value = '';
+          document.getElementById('lpass').value = '';
+          window.location.href = "/dashboard";
+        } else {
+          showError('loginError', data.error || trans.invalidCredentials);
+        }
+      } catch (error) {
+        showError('loginError', trans.networkError);
+      }
+    }
+    
+    async function checkLogin() {
+      try {
+        const res = await fetch("/api/current_user", {
+          credentials: "include"
+        });
+        const data = await res.json();
+        if (data.user) {
+          window.location.href = "/dashboard";
+        }
+      } catch (error) {}
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSkills();
+      updatePageText();
+      
+      const inputs = document.querySelectorAll('input');
+      inputs.forEach(input => {
+        input.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') {
+            if (input.id === 'raddr' || input.id === 'rpass') {
+              register();
+            } else if (input.id === 'lpass') {
+              login();
+            }
+          }
+        });
+      });
+      
+      checkLogin();
+    });
+  </script>
+</body>
+</html>
